@@ -1,0 +1,7 @@
+jobanalytics:
+  target: prod
+  outputs:
+    prod:    # <-- Another selectable target specify in '--target <target_name>'
+      type: duckdb
+      path: ../data/prod.duckdb
+      threads: 4
