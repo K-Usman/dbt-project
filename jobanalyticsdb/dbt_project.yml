@@ -1,0 +1,7 @@
+name: jobanalyticsdb
+  
+profile: jobanalyticsdb
+
+clean-targets:
+  - "target"
+  - "dbt_packages"

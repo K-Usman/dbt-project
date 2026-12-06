@@ -16,3 +16,9 @@ logs/
 
 #dbt generated files
 .user.yml
+
+dbt_packages/
+dbt_internal_packages/
+logs/
+target/
+.vscode/
