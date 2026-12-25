@@ -20,6 +20,18 @@ models:
        description: Schedule as posted
      - name: job_work_from_home
        description: True when posting is flagged remote.
+     - name: dental_coverage
+       description: Job Posting lists dental coverage among its extensions.
+     - name: health_insurance
+       description: Job Posting lists health insurance among its extensions.
+     - name: paid_time_off
+       description: Job Posting lists paid time off among its extensions.
+     - name: posted_at
+       description: Raw relative posted time('10 hours ago' etc).
+     - name: qualifications
+       description:  Job Posting lists qualifications among its extensions.
+     - name: schedule_type
+       description: Job schedule full-time or part-time.
      - name: search_date
        description: Scrape day
      - name: search_term
