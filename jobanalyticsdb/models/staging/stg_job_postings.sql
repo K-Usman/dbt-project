@@ -14,7 +14,7 @@ extension_flat as(
         job_salary,
         job_schedule_type,
         job_work_from_home,
-        FROM_JSON(job_detected_extensions_raw,'map<string, string>') AS extensions_map,
+        {{flatten('job_detected_extensions_raw')}} AS extensions_map,
         search_time,
         search_date,
         search_term,
