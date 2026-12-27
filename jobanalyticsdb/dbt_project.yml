@@ -20,4 +20,7 @@ models:
     marts:
       +materialized: table
       +schema: marts
+seeds:
+  jobanalyticsdb:
+    +schema: seeds
 
