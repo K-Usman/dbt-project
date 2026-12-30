@@ -8,6 +8,8 @@ models:
     columns:
      - name: job_id
        description: The scraper's posting id.
+       data_tests:
+        - not_null
      - name: job_title
        description: Posting title as scraped.
      - name: company_name
@@ -32,10 +34,29 @@ models:
        description:  Job Posting lists qualifications among its extensions.
      - name: schedule_type
        description: Job schedule full-time or part-time.
+       data_tests:
+        - accepted_values:
+            arguments:
+              values: ['Part-time','Full-time','Contractor','Internship']
+            config:
+              severity: warn
      - name: search_date
        description: Scrape day
      - name: search_term
        description: Role the scraper search for.
+       data_tests:
+        - accepted_values:
+            arguments:
+              values: ['Data Scientist','Data Engineer','Data Analyst']
+     - name: salary_min
+       description: Starting salary
+       data_tests:
+        - non_negative
+     - name: salary_max
+       description: Maximum salary
+       data_tests:
+        - non_negative
+
   - name: stg_job_skills
     description: One row per (job_id, skill_id) pair.
     columns:

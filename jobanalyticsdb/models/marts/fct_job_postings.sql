@@ -20,3 +20,7 @@ SELECT
     paid_time_off,
     qualifications
 FROM job_postings
+QUALIFY ROW_NUMBER() OVER(
+    PARTITION BY job_id
+    ORDER BY search_date DESC
+)=1

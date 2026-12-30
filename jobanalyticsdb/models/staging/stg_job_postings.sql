@@ -2,6 +2,7 @@ WITH source as (
     SELECT * 
     FROM {{source('jobs_raw','raw_job_postings')}}
     WHERE error IS NOT TRUE
+    AND job_id IS NOT NULL
 ),
 extension_flat as(
     SELECT
