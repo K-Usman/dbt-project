@@ -1,0 +1,26 @@
+snapshots:
+  - name: job_postings_snapshot
+    relation: ref('stg_job_postings_current')
+    description:  "A snapshot recording daily changes to our job postings"
+    config:
+      schema: snapshots
+      strategy: check #timestamp uses an updated_at column to deternmine if a row has changed. if we have an app in source systems that records when someone updates a record.
+      # check strategy compares a list of columns between their current and historical values to determine if a row has changed. we will use check
+      unique_key: job_id
+      check_cols:
+        - job_title
+        - company_name
+        - job_location
+        - qualifications
+        - paid_time_off
+        - dental_coverage
+        - health_insurance
+        - salary_currency
+        - salary_period
+        - salary_max
+        - salary_min
+        - job_work_from_home
+        - schedule_type
+      updated_at: searched_at
+
+
